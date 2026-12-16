@@ -32,6 +32,7 @@ An overview on our driver functionality can be viewed below:
 | `Core/Inc/foc_voltage.hpp` | Public interface and data structures for voltage-mode FOC calculations. |
 
 For a more detailed look at the project, please access our published site here!
+
 https://quig-beep.github.io/Advanced_Mechatronics_Capstone/
 
 What worked in our project:
