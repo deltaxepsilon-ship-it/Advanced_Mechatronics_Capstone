@@ -7,7 +7,7 @@ Our Fall 2026 semester project was the design, fabrication, and testing of a 3DO
 
 **Board revision:** V1  
 **MCU:** STM32G483RET6  
-**IDE/toolchain:** STM32CubeIDE 2.2.0, STM32CubeMX, ARM GNU Toolchain  
+**IDE/toolchain:** STM32CubeIDE 2.2.0, STM32CubeMX 
 **Programmer/debugger:** ST-Link  
 **Terminal software:** PuTTY  
 **Firmware language:** C and C++  
@@ -16,14 +16,35 @@ Our Fall 2026 semester project was the design, fabrication, and testing of a 3DO
 
 ## Build, Flash, and Run
 
-1. Clone or download this repository.
+1. Download ME5305FinalProject.zip from this repository.
 2. Open `ME5305FinalProject.ioc` in STM32CubeIDE.
-3. Confirm the STM32G483RET6 target and peripheral configuration.
-4. Build the project using **Project → Build Project**.
-5. Connect the board through ST-Link.
-6. Flash the firmware using **Run** or **Debug** in STM32CubeIDE.
-7. Open PuTTY on the active UART, Bluetooth UART, or USB CDC serial port.
-8. Send commands such as `PING`, `IMU EULER`, `IMU QUAT`, `HALL STATUS`, or `DRV CONFIG`.
+3. Build the project using **Project → Build Project**.
+4. Connect the board through ST-Link.
+5. Flash the firmware using **Run** or **Debug** in STM32CubeIDE.
+6. Open PuTTY through the active UART, Bluetooth UART, or USB CDC serial port.
+7. Send commands such as `PING`, `IMU EULER`, `IMU QUAT`, `HALL STATUS`, or `DRV CONFIG`.
+
+## Serial Commands
+
+Commands can be sent through the active UART, Bluetooth UART, or USB CDC connection using PuTTY. Commands are case-sensitive and must be followed by Enter.
+
+| Command | Function |
+|---|---|
+| `PING` | Tests communication with the MCU. The board replies with `PONG`. |
+| `STATUS` | Returns the basic firmware status message: `Board status: OK`. |
+| `IMU EULER` | Prints BNO055 heading, roll, and pitch in degrees. |
+| `IMU QUAT` | Prints the BNO055 orientation quaternion as W, X, Y, and Z values. |
+| `IMU CAL` | Prints BNO055 calibration levels for system, gyroscope, accelerometer, and magnetometer. Each value ranges from 0 to 3. |
+| `IMU OFFSETS` | Reads and prints the BNO055’s 22 calibration-offset bytes. |
+| `IMU RESET` | Resets and reinitializes the BNO055, then restores the hard-coded calibration offsets. This does not reset the STM32. |
+| `ADC STATUS` | Performs one DMA scan of the three current-sense channels for each motor and prints their raw 12-bit ADC counts. These signals are presently saturated and are not used for control. |
+| `HALL STATUS` | Prints the current three-bit Hall state for motors 1–3 and identifies whether each state is valid. |
+| `HALL WATCH ON` | Enables continuous reporting of Hall-state transitions while a motor wheel is turned by hand. |
+| `HALL WATCH OFF` | Disables continuous Hall-state reporting. |
+| `DRV CONFIG` | Reads and prints CTRL2, CTRL4, CTRL5, and CTRL6 configuration registers for all three DRV8316 motor drivers. |
+| `DRV WRITE TEST` | Runs a safe DRV8316 configuration-write/readback test on motor 1. It does not enable motor power because the shared DRVOFF signal remains asserted. |
+
+An unrecognized command returns `ERR: unknown command`.
 
 ## Dependencies
 
@@ -69,8 +90,6 @@ An overview on our driver functionality can be viewed below:
 | `Core/Inc/pwm_3phase.hpp` | Public interface for the three-phase PWM wrapper. |
 | `Core/Src/foc_voltage.cpp` | Voltage-mode FOC math that converts requested D/Q voltages and electrical angle into three phase voltage/PWM commands. |
 | `Core/Inc/foc_voltage.hpp` | Public interface and data structures for voltage-mode FOC calculations. |
-
-For a more detailed look at the project, please access our published portfolio [here](https://quig-beep.github.io/Advanced_Mechatronics_Capstone/)! This was a V1 build of our project and plan to revisit the board in the future when time allows.
 
 What worked in our project:
 -
