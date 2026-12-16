@@ -35,13 +35,13 @@ Commands can be sent through the active UART, Bluetooth UART, or USB CDC connect
 | `IMU QUAT` | Prints the BNO055 orientation quaternion as W, X, Y, and Z values. |
 | `IMU CAL` | Prints BNO055 calibration levels for system, gyroscope, accelerometer, and magnetometer. Each value ranges from 0 to 3. |
 | `IMU OFFSETS` | Reads and prints the BNO055’s 22 calibration-offset bytes. |
-| `IMU RESET` | Resets and reinitializes the BNO055, then restores the hard-coded calibration offsets. This does not reset the STM32. |
-| `ADC STATUS` | Performs one DMA scan of the three current-sense channels for each motor and prints their raw 12-bit ADC counts. These signals are presently saturated and are not used for control. |
+| `IMU RESET` | Resets and reinitializes the BNO055, then restores the hard-coded calibration offsets. |
+| `ADC STATUS` | Performs one DMA scan of the three current-sense channels for each motor and prints their raw 12-bit ADC counts. |
 | `HALL STATUS` | Prints the current three-bit Hall state for motors 1–3 and identifies whether each state is valid. |
 | `HALL WATCH ON` | Enables continuous reporting of Hall-state transitions while a motor wheel is turned by hand. |
 | `HALL WATCH OFF` | Disables continuous Hall-state reporting. |
 | `DRV CONFIG` | Reads and prints CTRL2, CTRL4, CTRL5, and CTRL6 configuration registers for all three DRV8316 motor drivers. |
-| `DRV WRITE TEST` | Runs a safe DRV8316 configuration-write/readback test on motor 1. It does not enable motor power because the shared DRVOFF signal remains asserted. |
+| `DRV WRITE TEST` | Runs a DRV8316 configuration-write/readback test on motor 1. |
 
 An unrecognized command returns `ERR: unknown command`.
 
