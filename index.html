@@ -220,7 +220,7 @@
         Our V1 system combines a custom PCB with three BLDC motors, three reaction 
         wheels, and a 3d printed chassis. Our PCB utilizes an STM32G483RET6 
         microcontroller to control three DRV8316 motor drivers, a BNO055 IMU,
-        and a buzzer while recieving inputs from multiple serial communication 
+        and a buzzer while receiving inputs from multiple serial communication 
         interfaces, Hall sensors, current-sense circuits, and buttons. 
       </p>
 
@@ -342,13 +342,13 @@
         This project was mainly approached as an introduction and practical
         application in PCB design. Our knowledge in C/C++ is rudimentary at
         best and writing all the code for a proper balancing device would
-        take much longer than the time alloted for the entire project.
+        take much longer than the time allotted for the entire project.
         Thus, much of our code was assembled using ChatGPT Codex. We 
         acknowledge this is bad practice. However, the main goal of our
         semester was to design, fabricate, and test our mechanical/ electrical
         designs. The use of AI tools was extremely helpful for rapid
         prototyping and deployment to test our boards features. The code
-        follows structures we would traditionally not imlement if we had the
+        follows structures we would traditionally not implement if we had the
         time to properly sit down and write it ourselves.
       </p>
       
@@ -468,22 +468,23 @@
         This was done due to an oversight in the reading of the datasheet; we
         correctly identified that the pin needed to be pulled above 2.2V on startup
         but forgot that the pin would pull logic-low. This resulted in the
-        nFAULT pin shorting out on startup and permanently afterwards. 
+        nFAULT pin constantly shorting on the 3V3 rail because it was pulled
+        automatically on startup.
         </p>
       
         <p>
         SPI reads continued to function, but configuration writes did not
         persist. Scope captures showed valid write commands from the STM32,
         while subsequent reads returned default register values from the
-        drivers. Our drivers defaulted to a six-step commutation framework
-        instead of the FOC setup required by our trace routing. Reworking
-        the board was technically possible but extremely difficult; the pins
-        were tied almost directly to a via to the 3V3 plane. A proper fix
-        would have required an intensive amount of "Dead Bug Wiring" that
-        we did not have the tools nor skills to perform. Because the drivers 
-        could not be reliably configured for the intended motor-control mode 
-        and rework was not considered feasable, a hard stop on the project was
-        reached and motor operation was not attempted.
+        drivers. The drivers remained at their reset 6-PWM configuration 
+        instead of accepting the intended 3-PWM configuration required by 
+        the planned motor-control approach. Reworking the board was technically 
+        possible but extremely difficult; the pins were tied almost directly 
+        to a via to the 3V3 plane. A proper fix would have required an intensive 
+        amount of "Dead Bug Wiring" that we did not have the tools nor skills 
+        to perform. Because the drivers could not be reliably configured for the
+        intended motor-control mode and rework was not considered feasable, a 
+        hard stop on the project was reached and motor operation was not attempted.
       </p>
 
       <p>
