@@ -1,9 +1,19 @@
 # Advanced_Mechatronics_Capstone
 Introduction
 -
-Our Fall 2026 semester project was the design, fabrication, and testing of a 3DOF balancing cube. It was inspired by ETH Zurich's Cubli (https://www.youtube.com/watch?v=n_6p-1J551Y). Our cube was designed to be able to balance on either its edge or corner one placed there and activated via a button press. Switching between edge and corner modes was also done via a button press. 
+Our Fall 2026 semester project was the design, fabrication, and testing of a 3DOF balancing cube. It was inspired by ETH Zurich's Cubli (https://www.youtube.com/watch?v=n_6p-1J551Y). Our cube was designed to be able to balance on either its edge or corner once placed there, and it is then activated via a button press. Switching between edge and corner modes was also done via button press. 
 
-All of our code is accessible through the ME5305FinalProject.zip file. Code was flashed to our STM32G483RET6 MCU via ST-link and the STM32CubeIDE 2.2.0. 
+All of our code is accessible through the ME5305FinalProject.zip file. Code was flashed to our STM32G483RET6 MCU via ST-link and the STM32CubeIDE 2.2.0 software. 
+
+The board has successfully demonstrated:
+- BNO055 I2C communication, quaternion/Euler readings, calibration reporting, and offset restoration.
+- UART, Bluetooth UART, and USB CDC command communication.
+- Valid Hall-state transitions from all three motors when turned by hand.
+- ADC DMA scan operation, although the installed current-sense signals currently saturate near the ADC’s 3.3 V range and are not suitable for control.
+- DRV8316 SPI signaling and readable status/configuration registers.
+The firmware intentionally does not enable motor PWM or release the shared hardware DRVOFF pin yet. The DRV8316 devices return readable SPI data but currently cannot retain configuration writes.
+
+For a more detailed look at the project, please access our published site here!
 
 What worked in our project:
 -
