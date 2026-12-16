@@ -3,26 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3DOF Balancing Cube</title>
+  <title>3-DOF Balancing Cube | ME 5305</title>
 
   <style>
+    :root {
+      --navy: #17324d;
+      --blue: #155b99;
+      --light-blue: #eaf3fa;
+      --background: #f4f6f8;
+      --text: #222;
+      --muted: #5b6570;
+      --warning-background: #fff5df;
+      --warning-border: #d99822;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: Arial, sans-serif;
-      line-height: 1.6;
-      color: #222;
-      background-color: #f4f6f8;
+      line-height: 1.65;
+      color: var(--text);
+      background-color: var(--background);
       margin: 0;
     }
 
     header {
-      background-color: #17324d;
+      background-color: var(--navy);
       color: white;
-      padding: 40px 20px;
+      padding: 55px 20px;
       text-align: center;
     }
 
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2.4rem;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
     main {
-      max-width: 850px;
+      max-width: 950px;
       margin: 30px auto;
       padding: 0 20px;
     }
@@ -30,82 +55,438 @@
     section {
       background-color: white;
       border-radius: 8px;
-      padding: 20px 25px;
-      margin-bottom: 20px;
+      padding: 25px 30px;
+      margin-bottom: 22px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      color: var(--navy);
+      margin-top: 0;
+      border-bottom: 2px solid var(--light-blue);
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      color: var(--blue);
+      margin-bottom: 5px;
     }
 
     a {
-      color: #155b99;
+      color: var(--blue);
+      font-weight: bold;
+    }
+
+    .repository-link {
+      display: inline-block;
+      background-color: var(--blue);
+      color: white;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 5px;
+      margin-top: 8px;
+    }
+
+    .repository-link:hover {
+      background-color: var(--navy);
+    }
+
+    .callout {
+      background-color: var(--warning-background);
+      border-left: 5px solid var(--warning-border);
+      padding: 15px 18px;
+      border-radius: 4px;
+    }
+
+    .image-placeholder {
+      background-color: #e9edf0;
+      border: 2px dashed #9da8b0;
+      border-radius: 6px;
+      color: var(--muted);
+      padding: 45px 20px;
+      text-align: center;
+      margin: 15px 0;
+    }
+
+    figure {
+      margin: 20px 0;
+    }
+
+    figure img,
+    figure video {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid #d7dde2;
+    }
+
+    figcaption {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 7px;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--light-blue);
+      border-radius: 6px;
+      padding: 16px;
+    }
+
+    code {
+      background-color: #edf1f4;
+      border-radius: 3px;
+      padding: 2px 5px;
     }
 
     footer {
       text-align: center;
-      padding: 20px;
-      color: #555;
+      padding: 25px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 700px) {
+      header h1 {
+        font-size: 1.8rem;
+      }
+
+      section {
+        padding: 20px;
+      }
+
+      .two-column {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 
 <body>
   <header>
-    <h1>3DOF Balancing Cube</h1>
-    <p>Fall 2026 Advanced Mechatronics Capstone</p>
+    <h1>3-DOF Balancing Cube</h1>
+    <p>Fall 2026 Advanced Mechatronics Capstone | ME 5305</p>
   </header>
 
   <main>
     <section>
       <h2>Project Overview</h2>
+
       <p>
-        For our semester project, we designed, fabricated, and tested a
-        three-degree-of-freedom balancing cube inspired by ETH Zurich's
-        <a href="https://www.youtube.com/watch?v=n_6p-1J551Y">Cubli</a>.
+        Our Fall 2026 semester project was the design, fabrication, and
+        bring-up of a Cubli-inspired, three-degree-of-freedom balancing cube.
+        The project was inspired by
+        <a href="https://www.youtube.com/watch?v=n_6p-1J551Y">
+          ETH Zurich's Cubli
+        </a>.
       </p>
+
       <p>
-        Our cube was designed to balance on an edge or corner after being
-        placed in position and activated with a button. A selector button
-        switches between edge and corner modes.
+        The cube was designed to balance on either a predetermined edge or
+        corner after being manually placed in position and activated with a
+        button press. A selector button was intended to switch between edge
+        and corner balancing modes. Unlike the original Cubli, this design was
+        not intended to jump from a flat face.
+      </p>
+
+      <a class="repository-link"
+         href="https://github.com/deltaxepsilon-ship-it/Advanced_Mechatronics_Capstone">
+        View the Project Repository, Firmware, and Hardware Files on GitHub
+      </a>
+    </section>
+
+    <section>
+      <h2>Final System Design</h2>
+
+      <p>
+        The V1 system combines a custom PCB, an STM32G483RET6 microcontroller,
+        three BLDC reaction-wheel motors, three DRV8316 motor drivers, Hall
+        sensors, current-sense circuits, a BNO055 IMU, buttons, a buzzer, and
+        multiple serial communication interfaces.
+      </p>
+
+      <p>
+        The STM32 serves as the central controller. It reads cube orientation
+        from the BNO055 through I2C, reads rotor position information from Hall
+        sensors, communicates with each DRV8316 through SPI, generates
+        timer-based PWM commands, and provides diagnostic output through
+        ST-Link UART, Bluetooth UART, and USB CDC.
+      </p>
+
+      <div class="image-placeholder">
+        Replace this box with a labeled system block diagram.<br>
+        Suggested blocks: STM32, BNO055, DRV8316 drivers, BLDC motors,
+        Hall sensors, current-sense circuits, buttons/buzzer, and serial links.
+      </div>
+    </section>
+
+    <section>
+      <h2>Mechanical and Control Design</h2>
+
+      <p>
+        Each reaction wheel was intended to apply corrective torque about one
+        cube axis. Accelerating or decelerating a wheel changes its angular
+        momentum, producing a counteracting torque on the cube. The combined
+        reaction-wheel torques would be used to oppose gravity-driven rotation
+        about the selected edge or corner.
+      </p>
+
+      <p>
+        Edge and corner operation were designed as fixed modes rather than
+        arbitrary balance configurations. This approach allows each mode to
+        use a known orientation reference and independently tuned controller
+        gains.
+      </p>
+
+      <div class="image-placeholder">
+        Replace this box with a CAD rendering or photo of the assembled cube.
+      </div>
+    </section>
+
+    <section>
+      <h2>Firmware Architecture</h2>
+
+      <p>
+        The firmware separates CubeMX-generated hardware configuration from
+        project-specific C++ application and driver code. The main application
+        initializes devices, handles diagnostics, and coordinates periodic
+        sensor processing. Independent drivers manage the IMU, motor-driver
+        SPI communication, Hall decoding, three-phase PWM, and voltage-mode
+        field-oriented-control calculations.
+      </p>
+
+      <div class="two-column">
+        <div class="card">
+          <h3>Hardware Configuration</h3>
+          <p>
+            <code>main.c</code> and the CubeMX
+            <code>.ioc</code> file configure GPIO, timers, ADCs, DMA, SPI,
+            I2C, UART, RTC, and USB CDC.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Application and Drivers</h3>
+          <p>
+            <code>app.cpp</code> handles commands and initialization, while
+            dedicated modules implement BNO055, DRV8316, Hall-sensor, PWM, and
+            FOC-voltage functionality.
+          </p>
+        </div>
+      </div>
+
+      <p>
+        A key bring-up safety decision was to keep the shared DRVOFF signal
+        asserted. This prevented motor bridges from energizing while
+        communications, sensor interfaces, and driver configuration were being
+        tested.
       </p>
     </section>
 
     <section>
-      <h2>Hardware and Software</h2>
+      <h2>Validated Subsystems</h2>
+
+      <h3>MCU Power-Up and Programming</h3>
       <p>
-        The project uses an STM32G483RET6 microcontroller, a BNO055
-        inertial measurement unit, and DRV8136 motor drivers. We flashed
-        the code using an ST-Link and STM32CubeIDE 2.2.0.
+        The board power-regulation hardware supported safe MCU startup. The
+        STM32G483RET6 was successfully programmed and debugged through ST-Link
+        using STM32CubeIDE 2.2.0.
+      </p>
+
+      <h3>Multi-Interface Communication</h3>
+      <p>
+        ST-Link UART, Bluetooth UART, and USB CDC serial communication were
+        validated. Multiple interfaces provided redundancy during testing and
+        allowed wireless diagnostics through Bluetooth.
+      </p>
+
+      <p>
+        The firmware saves the most recently active communication interface in
+        RTC backup memory. When a command is received through one interface,
+        subsequent status messages are sent through that same interface. The
+        selected interface is retained across a reset while board power remains
+        applied.
+      </p>
+
+      <h3>Buttons and Buzzer</h3>
+      <p>
+        The reset button, mode-selection button, and buzzer were validated.
+        The selector button supports the intended edge/corner mode selection,
+        and the buzzer provides audible feedback when the mode changes.
+      </p>
+
+      <h3>BNO055 IMU</h3>
+      <p>
+        The BNO055 successfully communicated with the STM32 over I2C. The
+        firmware read fused orientation as Euler angles and quaternions,
+        reported calibration state, exported calibration offsets, and restored
+        saved offsets after an IMU reset.
+      </p>
+
+      <h3>Hall-Sensor Feedback</h3>
+      <p>
+        Each BLDC motor produced a valid six-state Hall sequence when turned by
+        hand. This verified Hall-sensor connectivity and established the
+        rotor-position feedback needed for later commutation and
+        field-oriented control.
+      </p>
+
+      <h3>DRV8316 SPI Communication</h3>
+      <p>
+        All three DRV8316 motor drivers communicated with the STM32 through a
+        shared SPI bus with independent chip-select lines. Oscilloscope
+        captures verified valid chip-select timing, 16 clock cycles per
+        transaction, intended MOSI command frames, and meaningful MISO
+        responses.
       </p>
     </section>
 
     <section>
-      <h2>Testing Results</h2>
+      <h2>Bring-Up Evidence</h2>
+
+      <figure>
+        <img
+          src="https://github.com/user-attachments/assets/1ec744b9-954c-4810-bea7-eeb95c1635f1"
+          alt="SPI scope capture showing chip select, clock, MOSI, and MISO">
+        <figcaption>
+          DRV8316 SPI test capture. Yellow is chip select, blue is clock, red
+          is MOSI, and green is MISO. The MCU sent valid SPI frames and the
+          driver returned readable register values.
+        </figcaption>
+      </figure>
+
+      <h3>SPI Signal Key</h3>
       <ul>
-        <li>The MCU powered up and code was flashed successfully.</li>
-        <li>UART communication worked through ST-Link, Bluetooth, and USB.</li>
-        <li>The reset button, mode selector, and buzzer worked.</li>
-        <li>The IMU calibrated and provided accelerometer and gyroscope data.</li>
-        <li>The motor drivers communicated over SPI, although a PCB design
-            error prevented them from applying configuration commands.</li>
-        <li>The MCU received the six-step Hall sensor sequence from each motor.</li>
+        <li><strong>Yellow:</strong> chip select (nSCS)</li>
+        <li><strong>Blue:</strong> SPI clock (SCLK)</li>
+        <li><strong>Red:</strong> controller-to-driver data (MOSI)</li>
+        <li><strong>Green:</strong> driver-to-controller data (MISO)</li>
       </ul>
+
+      <div class="image-placeholder">
+        Add a terminal screenshot here showing IMU calibration, Euler angles,
+        quaternions, or Hall-sensor transitions.
+      </div>
     </section>
 
     <section>
-      <h2>Project Photos</h2>
-      <p>Photos coming soon!</p>
+      <h2>Limitation Identified During Bring-Up</h2>
+
+      <div class="callout">
+        <strong>Motor PWM was intentionally not enabled.</strong> The shared
+        DRVOFF signal remained asserted throughout motor-driver bring-up.
+      </div>
+
+      <p>
+        The primary V1 limitation involved the DRV8316 nFAULT connection. The
+        nFAULT output was tied directly to the 3.3 V plane instead of using the
+        required pull-up resistor. This violated the intended fault-output and
+        power-up arrangement for the motor drivers.
+      </p>
+
+      <p>
+        SPI reads continued to function, but configuration writes did not
+        persist. Scope captures showed valid write commands from the STM32,
+        while subsequent reads returned default register values from the
+        drivers. Because the drivers could not be reliably configured for the
+        intended motor-control mode, motor operation was not attempted.
+      </p>
+
+      <p>
+        The ADC/DMA firmware also successfully performed three-channel scans
+        for each motor. However, the installed current-sense signals saturated
+        near the STM32's 3.3 V ADC limit and were not suitable for
+        current-controlled FOC in the V1 system.
+      </p>
     </section>
 
     <section>
-      <h2>Project Files</h2>
+      <h2>Future Work</h2>
+
+      <ol>
+        <li>
+          <strong>Revise the motor-driver fault connection.</strong> Add the
+          required nFAULT pull-up resistor and improve accessibility for board
+          rework and validation.
+        </li>
+        <li>
+          <strong>Commission motor rotation and FOC.</strong> After reliable
+          driver configuration is established, validate motor rotation, correct
+          the current-sense analog scaling, and complete Hall-assisted
+          field-oriented control.
+        </li>
+        <li>
+          <strong>Implement closed-loop balance control.</strong> Port the
+          MATLAB control model to the STM32, use IMU orientation feedback, and
+          tune separate controllers for fixed edge and corner operation.
+        </li>
+        <li>
+          <strong>Validate battery-powered operation.</strong> After current
+          limits, fault handling, and motor behavior are verified on a bench
+          supply, connect the battery system for self-contained operation.
+        </li>
+        <li>
+          <strong>Integrate and tune the complete cube.</strong> Mount the PCB
+          and reaction-wheel assemblies into the final cube, then tune the
+          combined mechanical and control system for stable balancing.
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Demonstration Videos</h2>
+
+      <h3>IMU and Serial Diagnostics</h3>
+      <p>
+        Add a video demonstrating BNO055 initialization, calibration status,
+        Euler/quaternion output, and serial commands.
+      </p>
+
+      <!-- Replace assets/imu-demo.mp4 with your uploaded video file. -->
+      <!--
+      <video controls>
+        <source src="assets/imu-demo.mp4" type="video/mp4">
+        Your browser does not support embedded video.
+      </video>
+      -->
+
+      <h3>Hall-Sensor Test</h3>
+      <p>
+        Add a video showing valid Hall-state transitions while a reaction wheel
+        is rotated by hand.
+      </p>
+
+      <!-- Replace assets/hall-demo.mp4 with your uploaded video file. -->
+      <!--
+      <video controls>
+        <source src="assets/hall-demo.mp4" type="video/mp4">
+        Your browser does not support embedded video.
+      </video>
+      -->
+    </section>
+
+    <section>
+      <h2>Repository</h2>
+      <p>
+        The repository contains the STM32CubeIDE firmware project, CubeMX
+        configuration, C/C++ source files, STM32 HAL/CMSIS dependencies, USB
+        middleware, documentation, and relevant V1 hardware-design files.
+      </p>
+
       <p>
         <a href="https://github.com/deltaxepsilon-ship-it/Advanced_Mechatronics_Capstone">
-          View our GitHub repository and README
+          View the GitHub repository and firmware README
         </a>
       </p>
     </section>
   </main>
 
   <footer>
-    <p>Fall 2026 Advanced Mechatronics Capstone</p>
+    <p>Fall 2026 Advanced Mechatronics Capstone | ME 5305</p>
   </footer>
 </body>
 </html>
