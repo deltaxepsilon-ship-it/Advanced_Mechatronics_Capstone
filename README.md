@@ -3,6 +3,45 @@ Introduction
 -
 Our Fall 2026 semester project was the design, fabrication, and testing of a 3DOF balancing cube. It was inspired by [ETH Zurich's Cubli](https://www.youtube.com/watch?v=n_6p-1J551Y). Our cube was designed to be able to balance on either its edge or corner once placed there, and it is then activated via a button press. Switching between edge and corner modes was also done via button press. 
 
+## Project Information
+
+**Board revision:** V1  
+**MCU:** STM32G483RET6  
+**IDE/toolchain:** STM32CubeIDE 2.2.0, STM32CubeMX, ARM GNU Toolchain  
+**Programmer/debugger:** ST-Link  
+**Terminal software:** PuTTY  
+**Firmware language:** C and C++  
+
+[View the published ME 5305 project portfolio here](https://quig-beep.github.io/Advanced_Mechatronics_Capstone/)
+
+## Build, Flash, and Run
+
+1. Clone or download this repository.
+2. Open `ME5305FinalProject.ioc` in STM32CubeIDE.
+3. Confirm the STM32G483RET6 target and peripheral configuration.
+4. Build the project using **Project → Build Project**.
+5. Connect the board through ST-Link.
+6. Flash the firmware using **Run** or **Debug** in STM32CubeIDE.
+7. Open PuTTY on the active UART, Bluetooth UART, or USB CDC serial port.
+8. Send commands such as `PING`, `IMU EULER`, `IMU QUAT`, `HALL STATUS`, or `DRV CONFIG`.
+
+## Dependencies
+
+- STM32CubeIDE 2.2.0
+- STM32CubeMX project configuration: `ME5305FinalProject.ioc`
+- STM32 HAL and CMSIS libraries
+- STM32 USB CDC middleware
+- ST-Link programmer/debugger
+- PuTTY or another serial-terminal program
+- BNO055 IMU
+- DRV8316 motor drivers
+
+## Current Hardware and Firmware Status
+
+Testing confirmed BNO055 I2C communication, UART/Bluetooth/USB CDC communication, Hall-sensor transitions from all three motors, ADC DMA scans, and DRV8316 SPI reads.
+
+The current-sense ADC signals saturate near the STM32 3.3 V ADC limit and are not used for motor control. DRV8316 SPI communication and register reads function correctly; however, configuration writes currently do not persist in the drivers. For safety, motor PWM is not enabled and the shared DRVOFF signal remains asserted. Further motor-control testing requires resolving the DRV8316 configuration-write issue.
+
 All of our code is accessible through the ME5305FinalProject.zip file. Code was flashed to our STM32G483RET6 MCU via ST-link and the STM32CubeIDE 2.2.0 software. 
 
 The board has successfully demonstrated:
@@ -31,7 +70,7 @@ An overview on our driver functionality can be viewed below:
 | `Core/Src/foc_voltage.cpp` | Voltage-mode FOC math that converts requested D/Q voltages and electrical angle into three phase voltage/PWM commands. |
 | `Core/Inc/foc_voltage.hpp` | Public interface and data structures for voltage-mode FOC calculations. |
 
-For a more detailed look at the project, please access our published portfolio [here](https://quig-beep.github.io/Advanced_Mechatronics_Capstone/)!
+For a more detailed look at the project, please access our published portfolio [here](https://quig-beep.github.io/Advanced_Mechatronics_Capstone/)! This was a V1 build of our project and plan to revisit the board in the future when time allows.
 
 What worked in our project:
 -
