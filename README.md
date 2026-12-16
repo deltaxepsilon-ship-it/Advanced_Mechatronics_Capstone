@@ -1,5 +1,5 @@
 # Advanced_Mechatronics_Capstone
-Introduction
+## Introduction
 -
 Our Fall 2026 semester project was the design, fabrication, and testing of a 3DOF balancing cube. It was inspired by [ETH Zurich's Cubli](https://www.youtube.com/watch?v=n_6p-1J551Y). Our cube was designed to be able to balance on either its edge or corner once placed there, and it is then activated via a button press. Switching between edge and corner modes was also done via button press. 
 
