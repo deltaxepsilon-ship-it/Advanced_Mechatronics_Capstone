@@ -13,6 +13,7 @@ The board has successfully demonstrated:
 - DRV8316 SPI signaling and readable status/configuration registers.
 The firmware intentionally does not enable motor PWM or release the shared hardware DRVOFF pin yet. The DRV8316 devices return readable SPI data but currently cannot retain configuration writes.
 
+An overview on our driver functionality can be viewed below:
 | File | Description |
 |---|---|
 | `Core/Src/main.c` | CubeMX-generated startup and peripheral initialization. Configures clocks, GPIO, DMA, ADCs, SPI, I2C, timers, UARTs, RTC, and USB before starting the application. |
@@ -29,23 +30,9 @@ The firmware intentionally does not enable motor PWM or release the shared hardw
 | `Core/Inc/pwm_3phase.hpp` | Public interface for the three-phase PWM wrapper. |
 | `Core/Src/foc_voltage.cpp` | Voltage-mode FOC math that converts requested D/Q voltages and electrical angle into three phase voltage/PWM commands. |
 | `Core/Inc/foc_voltage.hpp` | Public interface and data structures for voltage-mode FOC calculations. |
-| `Core/Src/stm32g4xx_hal_msp.c` | CubeMX-generated low-level hardware setup, including peripheral clocks, GPIO alternate functions, DMA, and interrupts. |
-| `Core/Src/stm32g4xx_it.c` | STM32 interrupt handlers, including DMA interrupt handling for ADC transfers. |
-| `Core/Inc/stm32g4xx_it.h` | Declarations for STM32 interrupt handlers. |
-| `Core/Src/system_stm32g4xx.c` | CMSIS system startup support and low-level system-clock definitions. |
-| `Core/Startup/startup_stm32g483retx.s` | Assembly startup file containing the interrupt vector table and reset handler. |
-| `Core/Src/syscalls.c` | Minimal embedded C-library system-call stubs. |
-| `Core/Src/sysmem.c` | Heap-memory support for the embedded C/C++ runtime. |
-| `Core/Inc/stm32g4xx_hal_conf.h` | Selects the STM32 HAL modules included in the build. |
-| `ME5305FinalProject.ioc` | STM32CubeMX configuration file. Use it to change pins or peripherals, then regenerate CubeMX code. |
-| `STM32G483RETX_FLASH.ld` | Linker script defining the STM32 flash-memory layout. |
-| `STM32G483RETX_RAM.ld` | Linker script defining the STM32 RAM-memory layout. |
-| `USB_Device/App/` | CubeMX USB CDC serial application files. These let the MCU appear as a USB serial device. |
-| `USB_Device/Target/` | USB hardware configuration and STM32 HAL interface files. |
-| `Drivers/` | STM32 HAL and CMSIS vendor libraries required to build the firmware. |
-| `Middlewares/` | ST USB device middleware required for USB CDC operation. |
 
 For a more detailed look at the project, please access our published site here!
+https://quig-beep.github.io/Advanced_Mechatronics_Capstone/
 
 What worked in our project:
 -
