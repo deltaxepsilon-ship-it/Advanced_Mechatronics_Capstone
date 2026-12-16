@@ -22,7 +22,6 @@ Our Fall 2026 semester project was the design, fabrication, and testing of a 3DO
 4. Connect the board through ST-Link.
 5. Flash the firmware using **Run** or **Debug** in STM32CubeIDE.
 6. Open PuTTY through the active UART, Bluetooth UART, or USB CDC serial port.
-7. Send commands such as `PING`, `IMU EULER`, `IMU QUAT`, `HALL STATUS`, or `DRV CONFIG`.
 
 ## Serial Commands
 
