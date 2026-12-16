@@ -60,19 +60,12 @@ An unrecognized command returns `ERR: unknown command`.
 
 Testing confirmed BNO055 I2C communication, UART/Bluetooth/USB CDC communication, Hall-sensor transitions from all three motors, ADC DMA scans, and DRV8316 SPI reads.
 
-The current-sense ADC signals saturate near the STM32 3.3 V ADC limit and are not used for motor control. DRV8316 SPI communication and register reads function correctly; however, configuration writes currently do not persist in the drivers. For safety, motor PWM is not enabled and the shared DRVOFF signal remains asserted. Further motor-control testing requires resolving the DRV8316 configuration-write issue.
+The current-sense ADC signals saturate near the STM32 3.3 V ADC limit and are not used for motor control. DRV8316 SPI communication and register reads function correctly; however, configuration writes currently do not persist in the drivers. For safety, motor PWM is not enabled and the shared DRVOFF signal remains asserted. Further testing requires a redesign of the board to fix motor driver shorts to the board.
 
-All of our code is accessible through the ME5305FinalProject.zip file. Code was flashed to our STM32G483RET6 MCU via ST-link and the STM32CubeIDE 2.2.0 software. 
-
-The board has successfully demonstrated:
-- BNO055 I2C communication, quaternion/Euler readings, calibration reporting, and offset restoration.
-- UART, Bluetooth UART, and USB CDC command communication.
-- Valid Hall-state transitions from all three motors when turned by hand.
-- ADC DMA scan operation, although the installed current-sense signals currently saturate near the ADC’s 3.3 V range and are not suitable for control.
-- DRV8316 SPI signaling and readable status/configuration registers.
-The firmware intentionally does not enable motor PWM or release the shared hardware DRVOFF pin yet. The DRV8316 devices return readable SPI data but currently cannot retain configuration writes.
+## Firmware File Map
 
 An overview on our driver functionality can be viewed below:
+
 | File | Description |
 |---|---|
 | `Core/Src/main.c` | CubeMX-generated startup and peripheral initialization. Configures clocks, GPIO, DMA, ADCs, SPI, I2C, timers, UARTs, RTC, and USB before starting the application. |
@@ -89,6 +82,14 @@ An overview on our driver functionality can be viewed below:
 | `Core/Inc/pwm_3phase.hpp` | Public interface for the three-phase PWM wrapper. |
 | `Core/Src/foc_voltage.cpp` | Voltage-mode FOC math that converts requested D/Q voltages and electrical angle into three phase voltage/PWM commands. |
 | `Core/Inc/foc_voltage.hpp` | Public interface and data structures for voltage-mode FOC calculations. |
+
+The board has successfully demonstrated:
+- BNO055 I2C communication, quaternion/Euler readings, calibration reporting, and offset restoration.
+- UART, Bluetooth UART, and USB CDC command communication.
+- Valid Hall-state transitions from all three motors when turned by hand.
+- ADC DMA scan operation, although the installed current-sense signals currently saturate near the ADC’s 3.3 V range and are not suitable for control.
+- DRV8316 SPI signaling and readable status/configuration registers.
+The firmware intentionally does not enable motor PWM or release the shared hardware DRVOFF pin yet. The DRV8316 devices return readable SPI data but currently cannot retain configuration writes.
 
 What worked in our project:
 -
