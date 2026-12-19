@@ -178,7 +178,7 @@
 
       <p>
         Our Fall 2026 semester project was the design, fabrication, and
-        bring-up of a Cubli-inspired, three-degree-of-freedom balancing cube.
+        bring-up of a three-degree-of-freedom balancing cube.
         The project was inspired by
         <a href="https://www.youtube.com/watch?v=n_6p-1J551Y">
           ETH Zurich's Cubli
@@ -203,7 +203,7 @@
 
       <p>
         Our Github repository contains the STM32CubeIDE firmware project, CubeMX
-        configuration, C/C++ source files, STM32 HAL/CMSIS dependencies, USB
+        configuration, C/C++ source files, STM32 HAL dependencies, USB
         middleware, documentation, and relevant V1 hardware-design files.
       </p>
         
@@ -221,14 +221,23 @@
         wheels, and a 3d printed chassis. Our PCB utilizes an STM32G483RET6 
         microcontroller to control three DRV8316 motor drivers, a BNO055 IMU,
         and a buzzer while receiving inputs from multiple serial communication 
-        interfaces, Hall sensors, current-sense circuits, and buttons. 
+        interfaces, hall sensors, current-sense circuits, and buttons. A block diagram
+        showcasing how these components mesh is below.
       </p>
 
+      <figure>
+      <figcaption>
+        V1 Block Diagram
+      </figcaption>
+        <img src="PCB Images/Block_Diagram.png" alt="1 Block Diagram" 
+          style="width: 100%; height: auto; border-radius: 6px;">
+      </figure>
+      
       <p>
         The design choices made were both for convenience and technical specifications.
         The BNO055 IMU, buttons, and buzzer were selected because we have used them
-        previously either in personal projects or other classes. They were familiar
-        and simple for us to implement. The DRV8316 drivers were found through a
+        previously in both personal projects or other classes; they were familiar
+        to us and simple to implement. The DRV8316 drivers were found through a
         thorough search of TI's website. They were one of the few monolithic driver
         chips that could support the 24V 5A load our motors demanded. We opted for
         monolithic drivers for ease of design. The STM32G483RET6 was selected for its
@@ -237,14 +246,14 @@
       </p>
       
       <p>
-        Below are images of our project both in CAD and physically constructed. 
+        Below are images of our project both in CAD and physically. 
         Board schematics, layouts, and manufacturing files are included as well.
         The board design was a large undertaking and is not perfect; this class
         was our first opportunity to create a PCB of this magnitude.
       </p>
 
       <a href="PCB Images/Balancer_Schematic.pdf" target="_blank">
-        View the board schematic in the attached PDF
+        View the board schematic PDF here!
       </a>
       
       <figure>
@@ -331,7 +340,7 @@
       </figure>
 
       <a href="PCB Images/Modeling.pdf" target="_blank">
-        Hand calcs for the MATLAB physical model can be viewed in the attached PDF
+        Hand calcs for the 1 DOF balancing model can be viewed in the attached PDF
       </a>
     </section>
 
@@ -345,7 +354,7 @@
         take much longer than the time allotted for the entire project.
         Thus, much of our code was assembled using ChatGPT Codex. We 
         acknowledge this is bad practice. However, the main goal of our
-        semester was to design, fabricate, and test our mechanical/ electrical
+        semester was to design, fabricate, and test our mechanical / electrical
         designs. The use of AI tools was extremely helpful for rapid
         prototyping and deployment to test our boards features. The code
         follows structures we would traditionally not implement if we had the
@@ -357,7 +366,7 @@
         project-specific C++ application and driver code. The main application
         initializes devices, handles diagnostics, and coordinates periodic
         sensor processing. Independent drivers manage the IMU, motor-driver
-        SPI communication, Hall decoding, three-phase PWM, and voltage-mode
+        SPI communication, hall decoding, three-phase PWM, and voltage-mode
         field-oriented-control calculations.
       </p>
 
@@ -389,7 +398,7 @@
       <h3>MCU Power-Up and Programming</h3>
       <p>
         The boards reverse polarity circuitry, buck converter, and linear 
-        regulator supported safe MCU startup. Motor, 5V, and 3V3 rails maintained
+        regulator supported safe MCU startup. 24V Motor, 5V, and 3V3 rails maintained
         appropriate voltages. The STM32G483RET6 was successfully programmed 
         and debugged through ST-Link using STM32CubeIDE 2.2.0.
       </p>
@@ -426,7 +435,7 @@
 
       <h3>Hall-Sensor Feedback</h3>
       <p>
-        Each BLDC motor produced a valid six-state Hall sequence when turned by
+        Each BLDC motor produced a valid six-state hall sequence when turned by
         hand. This verified Hall-sensor connectivity and established the
         rotor-position feedback needed for later commutation and
         field-oriented control. A video of the sequence outputting to PUTTY with 
@@ -728,7 +737,7 @@
 </section>
     
     <section>
-      <h2>Future Work</h2>
+      <h2>Future Work for V2</h2>
 
       <ol>
         <li>
