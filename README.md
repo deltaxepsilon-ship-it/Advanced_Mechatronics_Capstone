@@ -90,3 +90,5 @@ The board has successfully demonstrated:
 - ADC DMA scan operation, although the installed current-sense signals currently saturate near the ADC’s 3.3 V range and are not suitable for control.
 - DRV8316 SPI signaling and readable status/configuration registers.
 The DRV8316 devices return readable SPI data but currently cannot retain configuration writes.
+
+[View our published ME 5305 capstone website here](https://deltaxepsilon-ship-it.github.io/Advanced_Mechatronics_Capstone/)
